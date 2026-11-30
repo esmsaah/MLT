@@ -23,11 +23,12 @@ collections:
           label: "Category",
           name: "tag",
           widget: "select",
-          options: ["Manifesto", "Debate", "Genealogy", "Essay", "Intervention"],
+          options: ["Manifesto", "Debate", "Genealogy", "Essay", "Interview", "Intervention"],
           default: "Essay",
         }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Byline (authors / in conversation with)", name: "byline", widget: "string", required: false }
       - { label: "Cover image", name: "cover", widget: "image", required: false }
       - { label: "Draft (hide from site)", name: "draft", widget: "boolean", default: false }
       - { label: "Body", name: "body", widget: "markdown" }

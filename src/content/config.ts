@@ -8,6 +8,7 @@ const essays = defineCollection({
     tag: z.string().default('Essay'), // e.g. Manifesto, MLT in Motion, Method
     date: z.coerce.date(),
     summary: z.string(),
+    byline: z.string().optional(), // e.g. authors, or "X in conversation with Y"
     cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),
