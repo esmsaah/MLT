@@ -88,4 +88,68 @@ const articleLd = {
   </main>
   <Footer />
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script>
+    // Footnotes: open the note right under its reference instead of jumping to the end.
+    const body = document.querySelector('.essay-body');
+    let pop: HTMLDivElement | null = null;
+    let openRef: HTMLAnchorElement | null = null;
+
+    const close = () => {
+      pop?.remove();
+      pop = null;
+      openRef?.setAttribute('aria-expanded', 'false');
+      openRef = null;
+    };
+
+    const place = (ref: HTMLAnchorElement, el: HTMLDivElement) => {
+      const r = ref.getBoundingClientRect();
+      const margin = 20;
+      const w = el.offsetWidth;
+      let left = r.left + window.scrollX - 16;
+      const maxLeft = window.scrollX + document.documentElement.clientWidth - w - margin;
+      left = Math.max(window.scrollX + margin, Math.min(left, maxLeft));
+      el.style.left = `${left}px`;
+      el.style.top = `${r.bottom + window.scrollY + 10}px`;
+    };
+
+    body?.querySelectorAll<HTMLAnchorElement>('a[data-footnote-ref]').forEach((ref) => {
+      ref.setAttribute('aria-expanded', 'false');
+      ref.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        if (openRef === ref) return close();
+        close();
+        const id = decodeURIComponent((ref.getAttribute('href') || '').slice(1));
+        const note = document.getElementById(id);
+        if (!note) return;
+        const el = document.createElement('div');
+        el.className = 'fn-pop';
+        el.setAttribute('role', 'note');
+        const num = document.createElement('span');
+        num.className = 'fn-num';
+        num.textContent = `Note ${ref.textContent?.trim()}`;
+        const content = note.cloneNode(true) as HTMLElement;
+        content.querySelectorAll('.data-footnote-backref').forEach((b) => b.remove());
+        content.removeAttribute('id');
+        el.append(num, ...Array.from(content.childNodes));
+        document.body.appendChild(el);
+        place(ref, el);
+        pop = el;
+        openRef = ref;
+        ref.setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    document.addEventListener('click', (ev) => {
+      if (!pop) return;
+      const t = ev.target as Node;
+      if (pop.contains(t) || openRef?.contains(t)) return;
+      close();
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') close();
+    });
+    window.addEventListener('resize', () => {
+      if (pop && openRef) place(openRef, pop);
+    });
+  </script>
 </Base>

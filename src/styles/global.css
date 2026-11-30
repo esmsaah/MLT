@@ -238,39 +238,117 @@ body {
 }
 
 /* Footnotes (GFM [^n]) */
-.essay-body sup a {
-  font-family: theme('fontFamily.sans');
-  font-size: 0.75em;
-  text-decoration: none;
-  padding: 0 0.1em;
+.essay-body sup {
+  line-height: 0;
 }
-.essay-body .footnotes {
-  margin-top: 3.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(23, 33, 27, 0.15);
+.essay-body sup a[data-footnote-ref] {
+  display: inline-block;
+  min-width: 1.35em;
+  padding: 0.15em 0.3em;
+  margin-left: 0.1em;
+  font-family: theme('fontFamily.sans');
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1;
+  color: theme('colors.brick');
+  text-align: center;
+  text-decoration: none;
+  border-radius: 2px;
+  vertical-align: super;
+  transition: background-color 0.2s, color 0.2s;
+}
+.essay-body sup a[data-footnote-ref]:hover,
+.essay-body sup a[data-footnote-ref][aria-expanded='true'] {
+  background: theme('colors.brick');
+  color: theme('colors.parchment');
+}
+
+/* Inline note that opens under the reference */
+.fn-pop {
+  position: absolute;
+  z-index: 30;
+  width: min(26rem, calc(100vw - 2.5rem));
+  padding: 1rem 1.15rem 1rem 1.15rem;
+  background: #fbfaf5;
+  border: 1px solid rgba(23, 33, 27, 0.14);
+  border-top: 2px solid theme('colors.brick');
+  border-radius: 2px;
+  box-shadow: 0 14px 34px rgba(23, 33, 27, 0.14);
   font-family: theme('fontFamily.sans');
   font-size: 0.875rem;
   line-height: 1.6;
-  color: rgba(23, 33, 27, 0.75);
+  color: rgba(23, 33, 27, 0.85);
+  overflow-wrap: anywhere;
+}
+.fn-pop .fn-num {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: theme('colors.brick');
+}
+.fn-pop a {
+  color: theme('colors.brick');
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fn-pop p {
+  margin: 0;
+}
+
+/* Notes list at the end */
+.essay-body .footnotes {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(23, 33, 27, 0.15);
 }
 .essay-body .footnotes h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+  margin: 0 0 1.25rem;
+  font-family: theme('fontFamily.serif');
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
 }
 .essay-body .footnotes ol {
-  margin-left: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: fn;
 }
-.essay-body .footnotes li,
-.essay-body .footnotes a {
+.essay-body .footnotes li {
+  counter-increment: fn;
+  position: relative;
+  margin: 0 0 0.9rem;
+  padding-left: 2.1rem;
+  font-family: theme('fontFamily.sans');
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(23, 33, 27, 0.78);
   overflow-wrap: anywhere;
+  scroll-margin-top: 110px;
+}
+.essay-body .footnotes li::before {
+  content: counter(fn);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.5rem;
+  font-weight: 600;
+  color: theme('colors.brick');
+}
+.essay-body .footnotes li:target {
+  background: rgba(201, 168, 94, 0.16);
+  outline: 6px solid rgba(201, 168, 94, 0.16);
 }
 .essay-body .footnotes p {
   margin: 0;
 }
+.essay-body .footnotes a {
+  color: theme('colors.brick');
+}
 .essay-body .data-footnote-backref {
+  margin-left: 0.35rem;
   text-decoration: none;
-  margin-left: 0.25rem;
 }
