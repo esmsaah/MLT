@@ -26,7 +26,6 @@ const accents: Record<string, string> = {
   Manifesto: 'bg-ink',
   'MLT in Motion': 'bg-brick',
   Method: 'bg-gold',
-  Foreword: 'bg-gold',
 };
 const accent = accents[tag] ?? 'bg-brick';
 
@@ -78,7 +77,7 @@ const articleLd = {
       <!-- End matter -->
       <footer class="mt-16 border-t border-ink/10 pt-8">
         <p class="text-sm text-ink/55">
-          {tag === 'Foreword' ? (
+          {entry.data.foreword ? (
             <>Foreword from <em class="font-semibold text-ink/80">The Wiley Blackwell Companion to Muslim Liberation Theologies</em>.</>
           ) : (
             <>{tag === 'Interview' ? 'An interview from the' : 'An essay from the'} <span class="font-semibold text-ink/80">Muslim Liberation Theology</span> project.</>

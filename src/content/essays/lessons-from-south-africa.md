@@ -1,6 +1,7 @@
 ---
 title: "Muslim Liberation Theology – Lessons from South Africa"
-tag: Foreword
+tag: Essay
+foreword: true
 date: 2026-11-28
 byline: "Ebrahim Rasool"
 summary: "A movement that was militant, but not violent; radical, but not fundamentalist; and revolutionary, but not extreme. Ebrahim Rasool on what South Africa’s struggle teaches a Muslim Liberation Theology."
