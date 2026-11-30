@@ -9,7 +9,6 @@ const essays = defineCollection({
     date: z.coerce.date(),
     summary: z.string(),
     byline: z.string().optional(),
-    foreword: z.boolean().optional(), // e.g. authors, or "X in conversation with Y"
     cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),

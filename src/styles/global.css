@@ -353,9 +353,15 @@ body {
   text-decoration: none;
 }
 
-/* Signature at the end of a foreword */
-.essay-body p.signature {
+/* Source line and signature at the end of a foreword */
+.essay-body p.source-note {
   margin-top: 2.5rem;
+  text-align: right;
+  font-style: italic;
+  color: rgba(23, 33, 27, 0.8);
+}
+.essay-body p.signature {
+  margin-top: 1rem;
   text-align: right;
   font-style: italic;
   line-height: 1.5;

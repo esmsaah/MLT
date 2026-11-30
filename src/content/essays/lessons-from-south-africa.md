@@ -1,7 +1,6 @@
 ---
 title: "Muslim Liberation Theology – Lessons from South Africa"
 tag: Essay
-foreword: true
 date: 2026-11-28
 byline: "Ebrahim Rasool"
 summary: "A movement that was militant, but not violent; radical, but not fundamentalist; and revolutionary, but not extreme. Ebrahim Rasool on what South Africa’s struggle teaches a Muslim Liberation Theology."
@@ -68,5 +67,7 @@ In a very real way, the Call of Islam was an integrator of various teachings and
 10. The theory of change is integral to transformation, reform or liberation: it is founded on resilience in suffering; being cognisant of a vision that transcends the suffering and is rooted in faith; it is located in tadrij or gradualism so that we don’t demand from people commitments beyond their capacity; when based on faith on a vision, it does not succumb to the anger or emotions of the moment because it understand that moral ends require moral means; this, in turn, requires self-change and discipline in the midst of struggle, not as precondition for struggle; and all the while being cognisant that change starts with convincing and persuading people into agency (while victimhood may be an entry point); and therefore, the necessity to harness all the tools for struggle from communication to win the battle of the narrative, to organisation to be present among, and grounded in, the people, to creating role models to exude fortitude and courage, to positing a superior vision for the human condition so that sacrifice is both worthwhile and replicable.
 
 The essence of the Call of Islam’s ascent to the Aqaba could be distilled into the mantra that it was a movement that was militant, but not violent; radical, but not fundamentalist; and revolutionary, but not extreme! These are the fine lines of distinction for a Muslim Liberation Theology.
+
+<p class="source-note">Foreword from <a href="https://onlinelibrary.wiley.com/doi/10.1002/9781394282517.fmatter" target="_blank" rel="noopener">The Wiley Blackwell Companion to Muslim Liberation Theologies</a>.</p>
 
 <p class="signature">Ebrahim Rasool<br>Diplomat and Former<br>South African Ambassador<br>to the United States</p>
