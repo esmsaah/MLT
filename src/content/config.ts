@@ -20,6 +20,7 @@ const episodes = defineCollection({
   schema: z.object({
     title: z.string(),
     tag: z.string().default('Conversation'),
+    cardTitle: z.string().optional(), // shorter title shown on the video picture
     date: z.coerce.date(),
     summary: z.string().optional(),
     link: z.string().url().optional(), // Spotify / YouTube / Apple link
