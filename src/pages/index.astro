@@ -17,6 +17,9 @@ const allEpisodes = (await getCollection('episodes', ({ data }) => !data.draft))
 );
 const featured = allEpisodes.find((e) => e.data.featured) ?? allEpisodes[0];
 const conversations = allEpisodes.filter((e) => e.id !== featured?.id).slice(0, 4);
+// YouTube video id from the featured link, so the video plays right on the page
+const ytMatch = featured?.data.link?.match(/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})/);
+const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
 ---
 
 <Base>
@@ -537,11 +540,23 @@ const conversations = allEpisodes.filter((e) => e.id !== featured?.id).slice(0, 
           and activists on Islam, liberation, decoloniality, and emancipatory praxis.
         </p>
 
-        <div class="mt-12 grid gap-10 md:grid-cols-2">
+        <div class={`mt-12 grid gap-10 ${conversations.length ? 'md:grid-cols-2' : 'max-w-4xl'}`}>
           <!-- Featured player -->
           <div>
             {
-              featured?.data.embed ? (
+              featuredYouTubeId ? (
+                <div class="relative aspect-video overflow-hidden rounded-sm bg-black">
+                  <iframe
+                    class="absolute inset-0 h-full w-full"
+                    src={`https://www.youtube-nocookie.com/embed/${featuredYouTubeId}`}
+                    title={featured?.data.title ?? 'MLT Conversations'}
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              ) : featured?.data.embed ? (
                 <div set:html={featured.data.embed} />
               ) : (
                 <a
@@ -571,6 +586,7 @@ const conversations = allEpisodes.filter((e) => e.id !== featured?.id).slice(0, 
           </div>
 
           <!-- List -->
+          {conversations.length > 0 && (
           <ul class="divide-y divide-parchment/15 border-t border-parchment/15">
             {
               conversations.map((c) => (
@@ -594,6 +610,7 @@ const conversations = allEpisodes.filter((e) => e.id !== featured?.id).slice(0, 
               ))
             }
           </ul>
+          )}
         </div>
 
         <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-gold">
