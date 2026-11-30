@@ -3,7 +3,7 @@ title: What does liberation mean in Islam?
 tag: Manifesto
 date: 2026-01-15
 summary: A concise statement of the theological, ethical, and political coordinates of the project.
-draft: false
+draft: true
 ---
 
 Muslim Liberation Theology begins from a simple conviction: that the message of Islam speaks
