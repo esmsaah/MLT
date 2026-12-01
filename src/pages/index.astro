@@ -579,7 +579,7 @@ const featuredYouTubeId = ytId(featured?.data.link);
                     <p id="pod-tag" class="text-xs font-semibold uppercase tracking-[0.15em] text-white/70">
                       {featured?.data.tag ?? 'Featured conversation'}
                     </p>
-                    <p id="pod-title" class="mt-2 font-serif text-2xl text-white">
+                    <p id="pod-title" class={featuredYouTubeId ? 'hidden' : 'mt-2 font-serif text-2xl text-white'}>
                       {featured?.data.cardTitle ?? featured?.data.title}
                     </p>
                   </div>
