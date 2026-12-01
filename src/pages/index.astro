@@ -18,8 +18,8 @@ const allEpisodes = (await getCollection('episodes', ({ data }) => !data.draft))
 const featured = allEpisodes.find((e) => e.data.featured) ?? allEpisodes[0];
 const conversations = allEpisodes.slice(0, 4);
 // YouTube video id from the featured link, so the video plays right on the page
-const ytMatch = featured?.data.link?.match(/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})/);
-const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
+const ytId = (link?: string) => link?.match(/(?:youtu\.be\/|[?&]v=|\/embed\/)([\w-]{11})/)?.[1] ?? null;
+const featuredYouTubeId = ytId(featured?.data.link);
 ---
 
 <Base>
@@ -548,15 +548,17 @@ const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
                 <div set:html={featured.data.embed} />
               ) : (
                 <a
+                  id="pod-card"
                   href={featured?.data.link || SITE.podcast.youtubeUrl || '#'}
                   target="_blank"
                   rel="noopener"
-                  class="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-sm p-8"
+                  class={`group relative flex ${featuredYouTubeId ? 'aspect-video' : 'aspect-[4/3]'} flex-col justify-end overflow-hidden rounded-sm p-8`}
                   style="background: linear-gradient(135deg, #4a1a15 0%, #1c0c09 100%);"
                 >
                   {featuredYouTubeId ? (
                     <>
                       <img
+                        id="pod-img"
                         src={`https://i.ytimg.com/vi/${featuredYouTubeId}/maxresdefault.jpg`}
                         onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${featuredYouTubeId}/hqdefault.jpg'`}
                         alt=""
@@ -574,12 +576,12 @@ const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
                     ▶
                   </span>
                   <div class="relative">
-                    <p class="text-xs font-semibold uppercase tracking-[0.15em] text-white/70">
+                    <p id="pod-tag" class="text-xs font-semibold uppercase tracking-[0.15em] text-white/70">
                       {featured?.data.tag ?? 'Featured conversation'}
                     </p>
-                    {featured?.data.title && (
-                      <p class="mt-2 font-serif text-2xl text-white">{featured.data.cardTitle ?? featured.data.title}</p>
-                    )}
+                    <p id="pod-title" class="mt-2 font-serif text-2xl text-white">
+                      {featured?.data.cardTitle ?? featured?.data.title}
+                    </p>
                   </div>
                 </a>
               )
@@ -591,7 +593,13 @@ const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
           <ul class="divide-y divide-parchment/15 border-t border-parchment/15">
             {
               conversations.map((c) => (
-                <li class="py-5">
+                <li
+                  class="pod-item py-5"
+                  data-yt={ytId(c.data.link) ?? ''}
+                  data-link={c.data.link ?? ''}
+                  data-tag={c.data.tag}
+                  data-title={c.data.cardTitle ?? c.data.title}
+                >
                   <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
                     {c.data.tag}
                   </p>
@@ -613,6 +621,42 @@ const featuredYouTubeId = ytMatch ? ytMatch[1] : null;
           </ul>
           )}
         </div>
+
+        <script>
+          // Hovering an episode in the list shows its picture and title on the big card
+          const card = document.getElementById('pod-card') as HTMLAnchorElement | null;
+          const img = document.getElementById('pod-img') as HTMLImageElement | null;
+          const tagEl = document.getElementById('pod-tag');
+          const titleEl = document.getElementById('pod-title');
+          const items = document.querySelectorAll<HTMLLIElement>('.pod-item[data-yt]:not([data-yt=""])');
+
+          const hq = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+          const max = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+
+          // Preload so the swap is instant
+          items.forEach((li) => {
+            const pre = new Image();
+            pre.src = max(li.dataset.yt!);
+          });
+
+          const show = (li: HTMLLIElement) => {
+            if (!card || !img) return;
+            const id = li.dataset.yt!;
+            img.onerror = () => {
+              img.onerror = null;
+              img.src = hq(id);
+            };
+            img.src = max(id);
+            if (li.dataset.link) card.href = li.dataset.link;
+            if (tagEl) tagEl.textContent = li.dataset.tag ?? '';
+            if (titleEl) titleEl.textContent = li.dataset.title ?? '';
+          };
+
+          items.forEach((li) => {
+            li.addEventListener('mouseenter', () => show(li));
+            li.addEventListener('focusin', () => show(li));
+          });
+        </script>
 
         <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-gold">
           {
