@@ -4,6 +4,6 @@ tag: Ummatics
 cardTitle: "MLT and the Question of the Ummah"
 date: 2026-11-30
 link: https://www.youtube.com/watch?v=kLHoo2W_S1M
-featured: true
+featured: false
 draft: false
 ---
